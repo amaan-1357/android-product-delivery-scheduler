@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import java.util.List;
 
@@ -80,10 +81,29 @@ public class NewProductsFragment extends Fragment {
             priceInput.setText(String.valueOf(product.getPrice()));
         }
 
-        builder.setPositiveButton("Save", (dialog, which) -> {
+        builder.setPositiveButton("Save", null);
+        builder.setNegativeButton("Cancel", null);
+        AlertDialog dialog = builder.create();
+        dialog.show();
+
+        // Set after show() so the dialog stays open when the input is invalid
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String titleText = titleInput.getText().toString();
             String dateText = dateInput.getText().toString();
-            double price = Double.parseDouble(priceInput.getText().toString());
+            String priceText = priceInput.getText().toString();
+
+            if (titleText.isEmpty() || dateText.isEmpty() || priceText.isEmpty()) {
+                Toast.makeText(getContext(), "All fields are required", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            double price;
+            try {
+                price = Double.parseDouble(priceText);
+            } catch (NumberFormatException e) {
+                priceInput.setError("Enter a valid positive number");
+                return;
+            }
 
             if (product == null) {
                 Product newProduct = new Product();
@@ -102,10 +122,8 @@ public class NewProductsFragment extends Fragment {
                 dbHelper.updateProduct(product);
                 productAdapter.notifyDataSetChanged();
             }
+            dialog.dismiss();
         });
-
-        builder.setNegativeButton("Cancel", null);
-        builder.show();
     }
 
     // Method to show the Delete Product confirmation dialog

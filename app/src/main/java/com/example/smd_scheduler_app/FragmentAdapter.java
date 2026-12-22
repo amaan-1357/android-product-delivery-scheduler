@@ -27,9 +27,9 @@ public class FragmentAdapter extends FragmentStateAdapter {
             case 0:
                 return new NewProductsFragment();
             case 1:
-                return new ScheduledProductsFragment(context);
+                return new ScheduledProductsFragment();
             case 2:
-                return new DeliveredProductsFragment(context);
+                return new DeliveredProductsFragment();
             default:
                 return new NewProductsFragment();
         }

@@ -12,8 +12,6 @@ An Android app for tracking products from new, to scheduled, to delivered, with 
 ## Not finished
 
 - The edit, delete and status actions on the scheduled and delivered tabs are empty placeholders, so nothing can be marked as delivered.
-- Rotating the screen after opening the scheduled or delivered tab can crash the app.
-- Saving an edited product with an empty price crashes the app.
 
 ## Built with
 

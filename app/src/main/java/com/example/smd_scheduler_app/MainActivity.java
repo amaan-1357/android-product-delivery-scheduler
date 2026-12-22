@@ -138,7 +138,13 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-            double price = Double.parseDouble(priceText);
+            double price;
+            try {
+                price = Double.parseDouble(priceText);
+            } catch (NumberFormatException e) {
+                priceInput.setError("Enter a valid positive number");
+                return;
+            }
 
             // Add new product
             Product newProduct = new Product();

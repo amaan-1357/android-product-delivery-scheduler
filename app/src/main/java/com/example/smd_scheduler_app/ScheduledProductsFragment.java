@@ -1,6 +1,5 @@
 package com.example.smd_scheduler_app;
 
-import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -21,10 +20,6 @@ public class ScheduledProductsFragment extends Fragment {
     private ProductAdapter adapter;
     private List<Product> productList;
     private DatabaseHelper dbHelper;
-    private Context context;
-    public ScheduledProductsFragment(Context context){
-        this.context = context;
-    }
 
     @Nullable
     @Override
@@ -37,7 +32,7 @@ public class ScheduledProductsFragment extends Fragment {
         dbHelper = new DatabaseHelper(getContext());
         productList = dbHelper.getProductsByStatus("scheduled");
 
-        adapter = new ProductAdapter(context, productList, new ProductAdapter.OnProductClickListener() {
+        adapter = new ProductAdapter(getContext(), productList, new ProductAdapter.OnProductClickListener() {
             @Override
             public void onEditClick(int position) {
                 // Show edit dialog
