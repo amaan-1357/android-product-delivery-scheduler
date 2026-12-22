@@ -6,14 +6,14 @@ An Android app for tracking products from new, to scheduled, to delivered, with 
 
 - Three swipeable tabs (new, scheduled, delivered), each with a product count
 - Add a product with a title, date and price
-- Code to edit, delete or schedule a new product
+- Edit, delete or schedule a new product
 - `DatabaseHelper`, which handles all the SQLite reads and writes
 
 ## Not finished
 
-- The New Products tab doesn't show its products, because its `RecyclerView` has no layout manager. Editing, deleting and scheduling are written but can't be reached until that is fixed.
-- After you tap OK in the add-product dialog, the product is saved but the dialog stays open and the count doesn't update until the app restarts.
 - The edit, delete and status actions on the scheduled and delivered tabs are empty placeholders, so nothing can be marked as delivered.
+- Rotating the screen after opening the scheduled or delivered tab can crash the app.
+- Saving an edited product with an empty price crashes the app.
 
 ## Built with
 

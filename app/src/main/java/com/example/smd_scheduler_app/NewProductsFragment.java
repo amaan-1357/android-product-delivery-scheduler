@@ -4,6 +4,7 @@ import android.app.AlertDialog;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
@@ -26,6 +27,7 @@ public class NewProductsFragment extends Fragment {
                              Bundle savedInstanceState) {
         View rootView = inflater.inflate(R.layout.fragment_new_products, container, false);
         recyclerView = rootView.findViewById(R.id.recycler_view);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         dbHelper = new DatabaseHelper(getContext());
 
         // Initialize product list
@@ -53,6 +55,13 @@ public class NewProductsFragment extends Fragment {
 
         recyclerView.setAdapter(productAdapter);
         return rootView;
+    }
+
+    // Reload the list after a product is added from MainActivity
+    void refresh() {
+        productList.clear();
+        productList.addAll(dbHelper.getProductsByStatus("new"));
+        productAdapter.notifyDataSetChanged();
     }
 
     // Method to show the Edit/Add Product dialog
@@ -107,6 +116,7 @@ public class NewProductsFragment extends Fragment {
                     dbHelper.deleteProduct(product.getId());
                     productList.remove(product);
                     productAdapter.notifyDataSetChanged();  // Refresh the list
+                    ((MainActivity) requireActivity()).updateTabBadges();
                 })
                 .setNegativeButton("No", null)
                 .show();
@@ -127,6 +137,7 @@ public class NewProductsFragment extends Fragment {
                 dbHelper.updateProductStatus(product);
                 productList.remove(product);
                 productAdapter.notifyDataSetChanged();  // Refresh the list
+                ((MainActivity) requireActivity()).updateTabBadges();
             }
         });
 

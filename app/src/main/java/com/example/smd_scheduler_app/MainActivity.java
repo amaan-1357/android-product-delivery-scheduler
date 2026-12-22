@@ -16,6 +16,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -147,6 +148,13 @@ public class MainActivity extends AppCompatActivity {
             newProduct.setStatus("new");
 
             dbHelper.addProduct(newProduct);
+            for (Fragment fragment : getSupportFragmentManager().getFragments()) {
+                if (fragment instanceof NewProductsFragment) {
+                    ((NewProductsFragment) fragment).refresh();
+                }
+            }
+            updateTabBadges();
+            dialog.dismiss();
         });
 
         cancelButton.setOnClickListener(v -> {
@@ -157,7 +165,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private void updateTabBadges() {
+    void updateTabBadges() {
         for (int i = 0; i < tabLayout.getTabCount(); i++) {
             TabLayout.Tab tab = tabLayout.getTabAt(i);
             if (tab != null && tab.getCustomView() != null) {

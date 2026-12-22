@@ -57,4 +57,13 @@ public class ScheduledProductsFragment extends Fragment {
 
         return view;
     }
+
+    // Reload when the tab is shown, so newly scheduled products appear
+    @Override
+    public void onResume() {
+        super.onResume();
+        productList.clear();
+        productList.addAll(dbHelper.getProductsByStatus("scheduled"));
+        adapter.notifyDataSetChanged();
+    }
 }
