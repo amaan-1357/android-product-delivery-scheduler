@@ -14,6 +14,7 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 // Shared list, edit, delete and status actions for the three product tabs
@@ -93,7 +94,9 @@ public abstract class ProductListFragment extends Fragment {
 
         titleInput.setText(product.getTitle());
         dateInput.setText(product.getDate());
-        priceInput.setText(String.valueOf(product.getPrice()));
+        // Plain digits: the number field would turn 1.0E7 into 1.07
+        priceInput.setText(BigDecimal.valueOf(product.getPrice()).toPlainString());
+        dateInput.setOnClickListener(v -> ((MainActivity) requireActivity()).showDatePickerDialog(dateInput));
 
         builder.setPositiveButton("Save", null);
         builder.setNegativeButton("Cancel", null);

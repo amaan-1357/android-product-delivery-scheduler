@@ -71,7 +71,7 @@ public class MainActivity extends AppCompatActivity {
         fab.setOnClickListener(v -> showAddProductDialog());
     }
 
-    private void showDatePickerDialog(final EditText dateInput) {
+    void showDatePickerDialog(final EditText dateInput) {
         // Get the current date
         Calendar calendar = Calendar.getInstance();
         int year = calendar.get(Calendar.YEAR);

@@ -15,11 +15,14 @@
         android:id="@+id/edit_text_date"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Date"/>
+        android:hint="Date"
+        android:inputType="none"
+        android:focusable="false"/>
 
     <EditText
         android:id="@+id/edit_text_price"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Price"/>
+        android:hint="Price"
+        android:inputType="numberDecimal"/>
 </LinearLayout>
