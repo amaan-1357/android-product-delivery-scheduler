@@ -1,6 +1,9 @@
 package com.example.smd_scheduler_app;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Locale;
 
 import android.app.DatePickerDialog;
 import android.os.Bundle;
@@ -72,8 +75,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     void showDatePickerDialog(final EditText dateInput) {
-        // Get the current date
+        // Start on the date already in the field, or today if there isn't a valid one
         Calendar calendar = Calendar.getInstance();
+        try {
+            calendar.setTime(new SimpleDateFormat("dd/MM/yyyy", Locale.US).parse(dateInput.getText().toString()));
+        } catch (ParseException ignored) {
+        }
         int year = calendar.get(Calendar.YEAR);
         int month = calendar.get(Calendar.MONTH);
         int day = calendar.get(Calendar.DAY_OF_MONTH);
@@ -89,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
                         dateInput.setText(date);  // Set the selected date to the EditText
                     }
                 },
-                year, month, day);  // Initial date set to the current date
+                year, month, day);
 
         // Show the DatePickerDialog
         datePickerDialog.show();
