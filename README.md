@@ -6,16 +6,19 @@ An Android app for tracking products from new, to scheduled, to delivered, with 
 
 - Three swipeable tabs (new, scheduled, delivered), each with a product count
 - Add a product with a title, date and price
-- Edit, delete or mark a new product as scheduled
+- Code to edit, delete or schedule a new product
 - `DatabaseHelper`, which handles all the SQLite reads and writes
 
 ## Not finished
 
-- `MainActivity.java` does not compile yet: the Cancel button in the add-product dialog uses a `dialog` variable that is never declared.
+- The New Products tab doesn't show its products, because its `RecyclerView` has no layout manager. Editing, deleting and scheduling are written but can't be reached until that is fixed.
+- After you tap OK in the add-product dialog, the product is saved but the dialog stays open and the count doesn't update until the app restarts.
 - The edit, delete and status actions on the scheduled and delivered tabs are empty placeholders, so nothing can be marked as delivered.
 
 ## Built with
 
 Java, `ViewPager2` with `TabLayout`, `RecyclerView`, `SQLiteOpenHelper`, min SDK 24, target SDK 34.
 
-Open the project in Android Studio to work on it.
+## Run it
+
+Open the project in Android Studio, let Gradle sync, and run the `app` configuration on Android 7.0 or later.

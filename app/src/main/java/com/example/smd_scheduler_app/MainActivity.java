@@ -98,6 +98,8 @@ public class MainActivity extends AppCompatActivity {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_add_product, null);
         builder.setView(dialogView);
+        builder.setNegativeButton("Cancel", null);  // In case the user presses the back button
+        AlertDialog dialog = builder.create();
 
         EditText titleInput = dialogView.findViewById(R.id.add_text_title);
         EditText dateInput = dialogView.findViewById(R.id.add_text_date);
@@ -151,8 +153,7 @@ public class MainActivity extends AppCompatActivity {
             dialog.dismiss();
         });
 
-        builder.setNegativeButton("Cancel", null);  // In case the user presses the back button
-        builder.show();
+        dialog.show();
     }
 
 
