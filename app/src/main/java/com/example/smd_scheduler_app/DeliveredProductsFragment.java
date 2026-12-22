@@ -1,54 +1,18 @@
 package com.example.smd_scheduler_app;
 
-import android.os.Bundle;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-
-import java.util.List;
-
-public class DeliveredProductsFragment extends Fragment {
-    private RecyclerView recyclerView;
-    private ProductAdapter adapter;
-    private List<Product> productList;
-    private DatabaseHelper dbHelper;
-
-    @Nullable
+public class DeliveredProductsFragment extends ProductListFragment {
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_new_products, container, false);
+    String getStatus() {
+        return "delivered";
+    }
 
-        recyclerView = view.findViewById(R.id.recycler_view);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+    @Override
+    String getTargetStatus() {
+        return "scheduled";
+    }
 
-        dbHelper = new DatabaseHelper(getContext());
-        productList = dbHelper.getProductsByStatus("delivered");
-
-        adapter = new ProductAdapter(getContext(), productList, new ProductAdapter.OnProductClickListener() {
-            @Override
-            public void onEditClick(int position) {
-                // Show edit dialog
-            }
-
-            @Override
-            public void onDeleteClick(int position) {
-                // Show delete confirmation dialog
-            }
-
-            @Override
-            public void onProductClick(int position) {
-                // Show status update dialog
-            }
-        });
-        recyclerView.setAdapter(adapter);
-
-        return view;
+    @Override
+    String getTargetLabel() {
+        return "Move back to Scheduled";
     }
 }

@@ -1,17 +1,13 @@
 # Product Delivery Scheduler (Android)
 
-An Android app for tracking products from new, to scheduled, to delivered, with data stored on the device in SQLite. I wrote it for my Software for Mobile Devices course (2024). It is unfinished.
+An Android app for tracking products from new, to scheduled, to delivered, with data stored on the device in SQLite. I wrote it for my Software for Mobile Devices course (2024).
 
-## What's there
+## Features
 
 - Three swipeable tabs (new, scheduled, delivered), each with a product count
 - Add a product with a title, date and price
-- Edit, delete or schedule a new product
-- `DatabaseHelper`, which handles all the SQLite reads and writes
-
-## Not finished
-
-- The edit, delete and status actions on the scheduled and delivered tabs are empty placeholders, so nothing can be marked as delivered.
+- Edit or delete a product on any tab
+- Tap a product to move it on: new to scheduled, then scheduled to delivered. A delivered product can be moved back to scheduled.
 
 ## Built with
 
